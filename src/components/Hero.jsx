@@ -1,67 +1,47 @@
 import { motion } from 'framer-motion';
+import { Github, Linkedin, Mail } from 'lucide-react';
 
 export default function Hero() {
+  const links = [
+    { href: 'https://github.com/Bandarakesh', icon: Github, label: 'GitHub' },
+    { href: 'https://linkedin.com/in/Bandarakesh875', icon: Linkedin, label: 'LinkedIn' },
+    { href: 'mailto:Bandarakesh875@gmail.com', icon: Mail, label: 'Email' },
+  ];
+
   return (
-    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-20">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }} 
-        animate={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 0.8 }}
-        className="px-6 max-w-4xl w-full"
+    <section id="hero" className="min-h-screen flex items-center bg-gray-50 py-24 px-6">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+        className="max-w-5xl mx-auto w-full"
       >
-        {/* Title & Headline */}
-        <div className="text-left mb-12">
-          <h1 className="text-4xl md:text-6xl font-bold mb-3 leading-tight tracking-tight">
-            Rakesh Banda
-          </h1>
-          <p className="text-xl md:text-2xl text-indigo-400 font-semibold">
-            AI & Machine Learning Engineer
-          </p>
-        </div>
-
-        {/* Main Content */}
-        <div className="space-y-12 text-left text-base md:text-lg text-slate-300 leading-relaxed">
-          
-          {/* About Me Section */}
-          <div className="max-w-3xl">
-            <h2 className="text-sm font-bold tracking-wider text-indigo-400 uppercase mb-3">
-              About Me
-            </h2>
-            <p className="text-lg md:text-xl text-slate-200 font-medium">
-              I am an AI and Machine Learning Engineer with a Master’s degree in Computer Science. I focus on developing multi-agent systems, engineering robust backends, and optimizing open-source models for local infrastructure.
-            </p>
-          </div>
-
-          {/* Core Interests Grid */}
-          <div>
-            <h2 className="text-sm font-bold tracking-wider text-indigo-400 uppercase mb-6">
-              Core Interests
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              
-              <div className="bg-slate-900/60 p-5 rounded-xl border border-slate-800/80 hover:border-indigo-500/40 transition-colors">
-                <span className="font-semibold text-white">LangGraph & Multi-Agent Systems</span>
-              </div>
-
-              <div className="bg-slate-900/60 p-5 rounded-xl border border-slate-800/80 hover:border-indigo-500/40 transition-colors">
-                <span className="font-semibold text-white">LangSmith & Production Observability</span>
-              </div>
-
-              <div className="bg-slate-900/60 p-5 rounded-xl border border-slate-800/80 hover:border-indigo-500/40 transition-colors">
-                <span className="font-semibold text-white">Model Quantization & Local Inference (macOS)</span>
-              </div>
-
-              <div className="bg-slate-900/60 p-5 rounded-xl border border-slate-800/80 hover:border-indigo-500/40 transition-colors">
-                <span className="font-semibold text-white">FastAPI, Docker & Cloud Deployment (GCP)</span>
-              </div>
-
-              <div className="col-span-1 md:col-span-2 bg-slate-900/60 p-5 rounded-xl border border-slate-800/80 hover:border-indigo-500/40 transition-colors">
-                <span className="font-semibold text-white">Data Pipelines (SQL, Snowflake, Apache Spark)</span>
-              </div>
-
-            </div>
-          </div>
-
+        <p className="font-mono text-sm text-violet-600 mb-4">Hi, I'm</p>
+        <h1 className="font-heading font-bold text-4xl md:text-6xl text-gray-900 leading-tight">
+          Rakesh Banda
+        </h1>
+        <h2 className="font-heading font-semibold text-xl md:text-2xl text-violet-600 mt-3">
+          AI Engineer
+        </h2>
+        <p className="mt-6 text-lg text-gray-600 max-w-2xl leading-relaxed">
+          I build multi-agent systems, production ML pipelines, and full-stack
+          applications. Currently focused on agentic AI — orchestrating autonomous
+          agents that ship real work, from LangGraph workflows to local model
+          inference.
+        </p>
+        <div className="flex gap-3 mt-8">
+          {links.map(({ href, icon: Icon, label }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith('mailto') ? undefined : '_blank'}
+              rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:border-violet-300 hover:text-violet-600 transition-colors"
+            >
+              <Icon className="w-4 h-4" />
+              {label}
+            </a>
+          ))}
         </div>
       </motion.div>
     </section>
